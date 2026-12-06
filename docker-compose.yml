@@ -163,7 +163,7 @@ services:
   redis:
     restart: always
     image: redis:8-alpine
-    command: redis-server --maxmemory 512mb --maxmemory-policy noeviction --save ""
+    command: redis-server --maxmemory 512mb --maxmemory-policy noeviction --save 900 1
     healthcheck:
       test: [ "CMD", "redis-cli", "ping" ]
     volumes:
